@@ -18,3 +18,8 @@ class PolicyTests(unittest.TestCase):
                 self.assertEqual(state.facts["amount"], CAP)
             if case["id"] == "correction":
                 self.assertEqual(state.facts["property"], "industrial")
+
+    def test_verified_volunteered_failure_before_consent(self):
+        state, action = step(State(), {"verified": True, "facts": {"income": "cash"}})
+        self.assertEqual(action, "ineligible")
+        self.assertTrue(state.verified)

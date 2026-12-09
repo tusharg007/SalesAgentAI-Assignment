@@ -62,11 +62,6 @@ def decision(s: State, e: Event) -> str:
         return "close"
     if e.get("intent") == "ambiguous":
         return "clarify:purpose"
-    if first:
-        return "offer"
-    s.willing |= e.get("consent") is True
-    if not s.willing:
-        return "offer"
     unclear = []
     for k, v in s.facts.items():
         if v is None:
@@ -82,6 +77,11 @@ def decision(s: State, e: Event) -> str:
                 unclear.append(k)
             elif k == "tenure" and not 3 <= v <= 15:
                 return "ineligible"
+    if first:
+        return "offer"
+    s.willing |= e.get("consent") is True
+    if not s.willing:
+        return "offer"
     amount = s.facts.get("amount")
     if "amount" not in unclear and amount is not None and amount > CAP:
         if s.action == "cap" and e.get("cap") == "no":
