@@ -16,7 +16,7 @@ The last two commands print Vaani configurations locally. [Vaani setup](docs/vaa
 
 ## How it works
 
-The demo uses Vaani's cascaded voice stack. Speech recognition transcribes the caller, the language model applies the prompt to that transcript, and text-to-speech voices its reply. Vaani handles playback, pauses and interruption.
+Both demos use a cascaded voice stack. Speech recognition transcribes the caller, the language model applies the prompt to that transcript, and text-to-speech voices its reply. The voice platform handles playback, pauses and interruptions.
 
 | Path | Contents |
 | --- | --- |
@@ -25,14 +25,14 @@ The demo uses Vaani's cascaded voice stack. Speech recognition transcribes the c
 | [`tests/`](tests) | Policy, tool and transcript-checker regression tests |
 | [`evals/`](evals) | Synthetic cases, live caller scripts, transcript checker and testing log template |
 
-The recorded demo uses Vaani's prompt and FAQs. The [screening policy](docs/policy.md) also has a deterministic Python implementation. The optional tools apply it to interpreted events and store the result for one synthetic call. The demo describes referrals and records callback preferences within the sandbox.
+The English demo uses Vaani's prompt and FAQs. The Hindi demo uses a Hindi-configured Bolna agent with the same screening rules. The [screening policy](docs/policy.md) also has a deterministic Python implementation. The optional tools apply it to interpreted events and store the result for one synthetic call. The demo describes referrals and records callback preferences within the sandbox.
 
 ## What the calls showed
 
 - An early call guessed what “Friday at three” meant. After the prompt change, a retest asked which Friday and read back the explicit date, time and time zone supplied by the caller.
 - An early call treated “Great. What's the rate?” as acceptance of the ₹75 lakh cap. The prompt now requires explicit agreement to that amount or a clear revised amount within the cap. The exact live regression is still open.
-- The recorded agent was configured for English. The prompt included Hindi instructions, and the Hindi speech path still needs an end-to-end call with a Hindi profile. Some English calls also continued after a closing disposition.
+- A 4:23 Bolna web call completed the Hindi checklist, captured the correction from ₹75 lakh to ₹50 lakh and refused to bypass the agricultural-land rule. The agent continued after handoff and the call eventually ended on the inactivity timer. [Hindi test findings](docs/evaluation.md#hindi-voice-test)
 
-See the [live call scripts](evals/live-call-scripts.md) to reproduce the cases, and the [evaluation guide](docs/evaluation.md) for transcript review and audio checks. The submission folder carries the synthetic recordings, transcripts and saved English prompt.
+See the [live call scripts](evals/live-call-scripts.md) to reproduce the cases, and the [evaluation guide](docs/evaluation.md) for transcript review and audio checks. The submission folder carries the English and Hindi recordings, transcripts and saved prompts.
 
 Tushar Ghosh ran the browser voice tests. The implementation, prompt and documentation were developed with AI assistance.
