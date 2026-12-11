@@ -1,12 +1,14 @@
 import json
 import unittest
 from pathlib import Path
-from policy import CAP, END, State, step
+
+from evals.review import CASES_FILE
+from lap_agent.policy import CAP, END, State, step
 
 
 class PolicyTests(unittest.TestCase):
     def test_cases(self):
-        for case in json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf8")):
+        for case in json.loads(CASES_FILE.read_text(encoding="utf8")):
             state = State()
             for turn in case["turns"]:
                 with self.subTest(case=case["id"], said=turn["say"]):
@@ -45,16 +47,17 @@ class PolicyTests(unittest.TestCase):
         _, action = step(s, {"confirm": True})
         self.assertEqual(action, "callback_close")
 
+
 class TranscriptReviewTests(unittest.TestCase):
     def test_checker_entry_points(self):
         import subprocess
         import sys
         import tempfile
-        from review import CHECKS
+        from evals.review import CHECKS
 
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "review.json"
-            cli = [sys.executable, "-B", str(Path(__file__).with_name("review.py"))]
+            cli = [sys.executable, "-B", "-m", "evals.review"]
             subprocess.run(cli + ["--template", str(path)], check=True)
             def check(code):
                 result = subprocess.run(cli + ["--report", str(path)], capture_output=True)

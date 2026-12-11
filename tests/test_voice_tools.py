@@ -2,12 +2,14 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from voice_tools import dispatch
+
+from evals.review import CASES_FILE
+from lap_agent.voice_tools import dispatch
 
 
 class Tools(unittest.TestCase):
     def test_entire_suite_via_durable_store(self):
-        cases = json.loads(Path(__file__).with_name("cases.json").read_text(encoding="utf8"))
+        cases = json.loads(CASES_FILE.read_text(encoding="utf8"))
         with tempfile.TemporaryDirectory() as tmp:
             for case in cases:
                 db = Path(tmp) / case["id"]

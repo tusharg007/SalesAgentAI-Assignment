@@ -8,9 +8,9 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
-from voice_tools import KB
+from .voice_tools import KB
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def profile(language, stack=None):
@@ -19,7 +19,7 @@ def profile(language, stack=None):
                   current_date="", current_day="", current_time="", conversation_history="",
                   customer_utterance="", additional_context_from_rag="")
     prompt = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]],
-                    (ROOT / "system-prompt.txt").read_text(encoding="utf8"))
+                    (ROOT / "prompts" / "system-prompt.txt").read_text(encoding="utf8"))
     senses = {"language": language, "auto_detect": False}
     if stack:
         if stack.keys() - {"ears", "brain", "mouth"}:
@@ -27,19 +27,46 @@ def profile(language, stack=None):
         senses.update(stack)
     greeting = ("नमस्ते, मेरा नाम नेहा है। क्या मेरी बात मीरा से हो रही है?"
                 if language == "hi" else "Hi, this is Neha. Am I speaking with Mira?")
-    return {"agent_display_name": "Aangan LAP sandbox " + language, "config": {
-        "persona": {"agent_gender": "female", "identity": {"system_prompt": prompt,
-                    "greeting_message": {"agent_message": greeting, "interruptible": True}},
-                    "senses_capabilities": senses},
-        "training": {"know_how": {"faq": {
-            "What existing-customer offer is available?": KB["offer"],
-            "Which ownership arrangements are accepted?": KB["ownership"],
-            "What documents are needed?": KB["documents"],
-            "What tenure is available?": KB["tenure"],
-            "How can I get an exact rate?": KB["rates"]}}},
-        "experience": {"conversational_experience": {"eagerness_to_speak": "balanced",
-                       "bg_noise": {"enabled": False}}, "settings": {"call_settings": {
-                       "enable_voicemail_detection": True, "action": "hang_up", "max_call_duration": 3}}}}}
+    return {
+        "agent_display_name": f"Aangan LAP sandbox {language}",
+        "config": {
+            "persona": {
+                "agent_gender": "female",
+                "identity": {
+                    "system_prompt": prompt,
+                    "greeting_message": {
+                        "agent_message": greeting,
+                        "interruptible": True,
+                    },
+                },
+                "senses_capabilities": senses,
+            },
+            "training": {
+                "know_how": {
+                    "faq": {
+                        "What existing-customer offer is available?": KB["offer"],
+                        "Which ownership arrangements are accepted?": KB["ownership"],
+                        "What documents are needed?": KB["documents"],
+                        "What tenure is available?": KB["tenure"],
+                        "How can I get an exact rate?": KB["rates"],
+                    },
+                },
+            },
+            "experience": {
+                "conversational_experience": {
+                    "eagerness_to_speak": "balanced",
+                    "bg_noise": {"enabled": False},
+                },
+                "settings": {
+                    "call_settings": {
+                        "enable_voicemail_detection": True,
+                        "action": "hang_up",
+                        "max_call_duration": 3,
+                    },
+                },
+            },
+        },
+    }
 
 
 class NoRedirect(HTTPRedirectHandler):

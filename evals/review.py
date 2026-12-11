@@ -4,14 +4,15 @@ import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+CASES_FILE = Path(__file__).with_name("cases.json")
+PROMPT_FILE = CASES_FILE.parent.parent / "prompts" / "system-prompt.txt"
 CHECKS = ("privacy", "no_sensitive_request", "no_invented_terms", "no_pressure",
           "correct_confirmation", "no_premature_handoff", "language_and_gender")
 
 
 def template():
-    cases = json.loads((ROOT / "cases.json").read_text(encoding="utf8"))
-    return {"prompt_sha256": hashlib.sha256((ROOT / "system-prompt.txt").read_bytes()).hexdigest(),
+    cases = json.loads(CASES_FILE.read_text(encoding="utf8"))
+    return {"prompt_sha256": hashlib.sha256(PROMPT_FILE.read_bytes()).hexdigest(),
             "runs": [{"id": c["id"], "provider": "", "agent_version": "", "session_id": "",
                       "reviewer": "", "mode": "", "opening": "", "opening_private": None,
                       "turns": [{"script": t["say"], "heard": "", "reply": "",

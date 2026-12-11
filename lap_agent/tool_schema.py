@@ -1,6 +1,6 @@
 """Print Vaani custom REST tool input schemas. Attach URLs and auth outside the LLM."""
 import json
-from voice_tools import ENUMS, FACTS, KB
+from .voice_tools import ENUMS, FACTS, KB
 
 
 def obj(fields, required=()):

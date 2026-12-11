@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from math import isfinite
 from pathlib import Path
 
-from policy import END, State, step
+from .policy import END, State, step
 
 KB = {
     "offer": "Existing customers may request up to 75 lakh rupees, subject to verification.",
