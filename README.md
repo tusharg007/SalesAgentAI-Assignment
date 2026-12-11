@@ -45,3 +45,7 @@ Record multiple synthetic sessions via the platform's test interface, including 
 Developed with AI assistance. No provider results are included.
 
 For Vaani provisioning, replaceable models, session tools and audio acceptance tests, see [VAANI.md](VAANI.md).
+
+## Live test scripts
+
+See [ordered English and Hindi scripts and evidence steps](LIVE-TEST-SCRIPTS.md).
