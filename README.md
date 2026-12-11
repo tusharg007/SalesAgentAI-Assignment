@@ -43,3 +43,5 @@ Record multiple synthetic sessions via the platform's test interface, including 
 - For Tushar's final submission, prepare the prompt text, accessible synthetic audio AND transcript links, at least one Hindi call, and a short note on planned situations, observed failures and changes. Verify each intended “Anyone with the link can view” link in a signed-out browser. Exclude private identifiers, credentials, real customers and internal setup artifacts. Employer form deadline supplied to this project is Friday, December 11 at 11:59 pm IST.
 
 Developed with AI assistance. No provider results are included.
+
+For Vaani provisioning, replaceable models, session tools and audio acceptance tests, see [VAANI.md](VAANI.md).
