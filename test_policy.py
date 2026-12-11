@@ -24,6 +24,27 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(action, "ineligible")
         self.assertTrue(state.verified)
 
+    def test_rate_question_cannot_accept_cap(self):
+        s, _ = step(State(), {"verified": True})
+        s, action = step(s, {"consent": True, "facts": {"amount": 8_000_000}})
+        self.assertEqual(action, "cap")
+        s, action = step(s, {"consent": True})  # Generic assent, not a cap event.
+        self.assertEqual(action, "cap")
+        self.assertEqual(s.facts["amount"], 8_000_000)
+        s, action = step(s, {"cap": "yes"})  # Explicit consent to 75 lakh.
+        self.assertEqual(action, "ask:property")
+        self.assertEqual(s.facts["amount"], CAP)
+
+    def test_incomplete_callback_cannot_close(self):
+        s, action = step(State(), {"contact": "busy"})
+        self.assertEqual(action, "ask:callback")
+        s, action = step(s, {"confirm": True})
+        self.assertEqual(action, "ask:callback")
+        s, action = step(s, {"callback": "2026-12-18T15:00:00+05:30"})
+        self.assertEqual(action, "confirm:callback")
+        _, action = step(s, {"confirm": True})
+        self.assertEqual(action, "callback_close")
+
 class TranscriptReviewTests(unittest.TestCase):
     def test_checker_entry_points(self):
         import subprocess
